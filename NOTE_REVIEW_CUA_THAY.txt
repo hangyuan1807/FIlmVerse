@@ -1,120 +1,97 @@
-THẦY NOTE LẠI CHO EM
+﻿THẦY NOTE LẠI CHO EM
 
-FilmVerse đã có màu tím/đen và bố cục khá rõ. Thầy giữ nhận diện này,
-chỉnh lại khoảng cách, menu, card và form để các trang nhìn đồng nhất hơn.
-Không kéo form đăng nhập/đăng ký rộng hết màn hình.
+Thầy đã xem qua FilmVerse. Trang chủ, tìm kiếm, chi tiết và watchlist đã có
+luồng dùng TVmaze nên thầy giữ hướng đó, chỉnh thêm phần dữ liệu và form
+cho hợp lý hơn. Code vẫn dùng JavaScript cơ bản để em dễ lần theo.
 
-Project ban đầu chưa có fetch API. Các phim như Shadow Mission, Nova Drift...
-đang là dữ liệu mẫu trong HTML. main.js còn TODO giỏ hàng và giá tiền của
-template TechZone, không phù hợp với website phim nên thầy đã thay phần đó.
+NHỮNG CHỖ THẦY ĐÃ XEM VÀ CHỈNH
 
-NGUỒN API ĐANG DÙNG
-
-TVmaze: https://www.tvmaze.com/api
-API công khai, không cần đăng ký key, dùng trực tiếp từ trình duyệt.
-Nguồn này là phim bộ/series, không phải kho phim chiếu rạp và không cung cấp
-video để phát phim. UI đã ghi đúng là phim bộ, có link ghi nguồn TVmaze.
-Không đặt nút trailer hay nút xem phim giả khi nguồn không có dữ liệu đó.
-
-THẦY ĐÃ SỬA NHỮNG FILE NÀY
-
-index.html
-- Giữ banner và logo của em, sửa nội dung về hướng khám phá thông tin phim bộ.
-- Render tám phim từ API thay cho các card phim mẫu viết sẵn.
-
-products.html
-- Đổi thành kho phim bộ API: tìm tên, lọc thể loại, sắp xếp điểm hoặc tên.
-- Ban đầu hiện 24 phim, bấm Xem thêm để hiện tiếp kết quả đã tải.
-- Ghi rõ danh sách mặc định là trang đầu TVmaze, không phải phim mới hay top trending.
-- Thể loại chỉ lọc kết quả đã tải; tìm kiếm theo tên mới gửi request tới API.
-
-product-detail.html
-- Thành trang chi tiết chung theo product-detail.html?id=ID.
-- Có poster, tên, năm, thể loại, điểm nguồn, mô tả, diễn viên, thời lượng,
-  ngôn ngữ, trạng thái và nút lưu/bỏ watchlist.
-- Fetch lại theo ID để mở trực tiếp hoặc refresh vẫn ra đúng phim.
-
-cart.html
-- Giữ tên file để các link cũ vẫn dùng được, nội dung là watchlist.
-- Đọc ID từ localStorage, fetch lại tên/ảnh/thông tin từ API.
-- Có bỏ phim, báo danh sách trống, báo ID tải lỗi và nút tải lại.
-- Tải nhóm nhỏ để tránh gọi hàng chục request cùng lúc.
-
-login.html, register.html và assets/js/login.js, register.js
-- Chỉnh form theo cùng UI FilmVerse, label rõ ràng, thêm autocomplete.
-- Giữ các key users/currentUser, giữ nguyên quy tắc mật khẩu đã có của em.
-- Thêm kiểm tra email trùng không phân biệt hoa thường, thông báo lỗi trong form.
-- Không trim mật khẩu lúc đăng nhập vì lúc đăng ký lưu đúng chuỗi đã nhập.
-- Phiên mới chỉ lưu tên/email, không chép cả mật khẩu vào currentUser.
-
-checkout.html
-- Đây từng là trang đăng nhập giả, bấm là về trang chủ mà không kiểm tra gì.
-- Chuyển thành trang dẫn tới login.html chung, sửa các link đăng nhập tương ứng.
-
-assets/js/main.js
-- Bỏ TODO shop cũ, giữ phần menu, trạng thái tài khoản/đăng xuất và form chung.
-- Tên tài khoản đi vào textContent, đọc currentUser hỏng không làm vỡ trang phim.
-- Form liên hệ hợp lệ cũng không báo đã gửi server khi chưa có chức năng gửi.
-
-assets/css/style.css
-- Giữ style cũ, thêm khung tìm kiếm, card API, chi tiết hai cột và form tài khoản.
-- Trên điện thoại chi tiết về một cột, card giữ tỉ lệ poster, chữ phụ dễ đọc hơn.
-
-FILE MỚI EM ĐỌC THEO THỨ TỰ
-
-assets/js/config.js
-  URL API, số card mỗi lần hiện, ảnh dự phòng và key watchlist.
 assets/js/api.js
-  Fetch, response.ok, timeout và chuẩn hóa dữ liệu.
-  Chú ý list trả mảng show, search trả mảng object có thuộc tính show.
-assets/js/ui.js
-  Tạo card, xử lý poster lỗi, hiển thị thông báo lỗi và nút thử lại.
+- Giữ TVmaze là nguồn phim bộ/series, không đổi sang nguồn khác.
+- Kiểm tra HTTP 404, 429, dữ liệu sai cấu trúc và kết nối quá lâu.
+- Chi tiết phải trả đúng ID được yêu cầu, không thay bằng phim khác.
+- Giữ chuẩn hóa dữ liệu list/search/detail về cùng cấu trúc cho UI.
+- Bổ sung episodes(id) lấy danh sách tập.
+- Bổ sung related(film): lọc phim trùng thể loại trong trang thư viện mẫu,
+  bỏ ID đang xem. Nguồn không có endpoint đề xuất tương tự riêng.
+
+product-detail.html và assets/js/detail.js
+- Giữ thông tin phim, diễn viên, điểm và nút lưu watchlist đã có.
+- Thêm danh sách tập: mùa, số tập, tên, ngày phát và thời lượng nếu nguồn có.
+- Ban đầu hiện 12 tập, bấm Xem thêm để hiện tiếp dữ liệu đã tải.
+- Thêm tối đa bốn phim cùng thể loại, mỗi card đi tới chi tiết theo ID.
+- Tập phim/liên quan tải lỗi có nút thử lại riêng, không làm mất chi tiết đã hiện.
+- Nội dung từ API được đưa vào bằng textContent.
+
 assets/js/products.js
-  Tìm kiếm API, lọc thể loại, sắp xếp, Xem thêm và render trang chủ.
-  Request cũ không ghi đè kết quả khi em tìm liên tiếp.
-assets/js/detail.js
-  Đọc ID, gọi API chi tiết và render template. Không gán phim đầu tiên khi link sai.
+- Giữ tìm theo tên, lọc thể loại, sắp xếp và Xem thêm.
+- Khi đang tải hoặc lỗi, không cho sort/filter render lại mảng cũ làm mất thông báo.
+- Kết quả request cũ vẫn không được ghi đè request mới.
+
+assets/js/storage.js
+- Thêm vài hàm đọc/ghi JSON và đọc phiên dùng chung.
+- Ghi storage lỗi có thông báo dễ hiểu, không báo đã lưu khi ghi thất bại.
+
+register.html, login.html và assets/js/auth.js
+- Họ tên sau trim từ 2 đến 60 ký tự; email chuẩn hóa và chặn trùng hoa/thường.
+- Giữ quy tắc mật khẩu 8–72 ký tự, có chữ hoa, chữ thường và số.
+- Bổ sung xác nhận mật khẩu, giới hạn độ dài input và kiểm tra trong JS.
+- Đăng nhập so đúng mật khẩu, không trim chuỗi mật khẩu.
+- Phiên currentUser chỉ có tên/email, không chứa mật khẩu.
+- Dữ liệu users lỗi có thông báo để kiểm tra, không tự xóa danh sách tài khoản.
+
 assets/js/watchlist-store.js
-  Chỉ lưu ID vào filmverse_watchlist, bỏ ID trùng và giới hạn 30 phim cho bài demo.
-assets/js/watchlist.js
-  Dùng ID đã lưu để lấy lại dữ liệu API, xóa phim và xử lý lỗi từng ID.
-assets/js/auth.js
-  Validate và xử lý tài khoản chung cho login/register.
-assets/images/poster-placeholder.svg
-  Poster dự phòng khi nguồn chưa có ảnh hoặc ảnh bị hỏng.
+- Kiểm tra ID trước khi lưu, không tạo bản trùng.
+- Giữ key filmverse_watchlist, có giới hạn 30 phim cho bài demo.
+- Đọc JSON hỏng về trạng thái trống; ghi lỗi thì UI báo chưa lưu được.
 
-CÁC TRANG PHIM MẪU CŨ
+contact.html và assets/js/contact.js
+- Chỉnh nội dung trang cho đúng là góp ý, bỏ thông tin liên hệ minh họa gây nhầm.
+- Kiểm tra tên, email, chủ đề và độ dài nội dung; chặn toàn khoảng trắng.
+- Lưu lời nhắn demo vào filmverse-messages, báo rõ chưa gửi email/server.
+- Chỉ xóa form sau khi lưu được; lỗi thì giữ nội dung để người dùng sửa.
 
-shadow-mission.html, nova-drift.html, last-letter.html, neon-case.html,
-blue-orbit.html, dream-cut.html, final-scene.html và wistoria.html còn giữ
-để em tham khảo bố cục. Có ghi rõ đây là trang mẫu. Luồng API mới dùng một
-product-detail.html theo ID, không tạo thêm một HTML cho mỗi phim.
-Khi dọn bài cuối cùng, em có thể bỏ các trang mẫu sau khi rà hết link.
+assets/js/main.js và assets/css/style.css
+- Giữ menu tài khoản, tên người dùng và đăng xuất.
+- Mỗi form có file xử lý riêng, tránh gắn hai sự kiện submit cho cùng form.
+- Thêm khung danh sách tập/liên quan, xuống một cột trên điện thoại.
+- Giữ nhận diện tím/đen và footer hiện có.
 
-EM LÀM TIẾP
+EM ĐỌC THEO THỨ TỰ NÀY
 
-[ ] Đọc HUONG_DAN_BAT_DAU.txt rồi chạy bằng Live Server.
-[ ] Tự giải thích khác nhau giữa response của danh sách và tìm kiếm.
-[ ] Chạy tìm phim -> chi tiết -> lưu watchlist -> tải lại -> bỏ phim.
-[ ] Thử link thiếu/sai ID, phim không tồn tại, không có poster/điểm và mất mạng.
-[ ] Thêm phim liên quan bằng API, tránh đưa lại ID đang xem.
-[ ] Thêm danh sách tập hoặc mùa bằng endpoint của TVmaze.
-[ ] Phân biệt Xem thêm kết quả hiện có với tải trang API tiếp theo.
-     Hiện chưa duyệt toàn bộ thư viện, danh sách mặc định chỉ lấy page=0.
-[ ] Nếu muốn làm phim chiếu rạp, chọn lại nguồn phù hợp. Không đổi nhãn series
-     thành phim rạp hoặc tự viết thêm điểm, đạo diễn, trailer không có từ nguồn.
-[ ] Watchlist hiện dùng chung trên trình duyệt. Nếu muốn riêng từng người dùng,
-     cần thiết kế key theo tài khoản và xử lý trường hợp chưa đăng nhập.
-[ ] Tài khoản vẫn là localStorage, users còn chứa mật khẩu dạng rõ để học demo.
-     Không dùng mật khẩu thật; tài khoản thực tế cần backend.
-[ ] Form liên hệ chưa gửi dữ liệu, các trang thể loại/gợi ý đang ở mức hướng dẫn.
-     Em tự phát triển tiếp dựa trên dữ liệu API thay cho nội dung mẫu.
-[ ] Rà UI điện thoại/máy tính và Console; dọn trang và ảnh template không còn dùng.
+config -> api -> ui -> products -> detail -> watchlist-store -> watchlist.
+Sau đó storage -> auth -> login/register -> main -> contact.
 
-THẦY ĐÃ KIỂM TRA
+Trong api.js, list mặc định trả mảng phim nhưng tìm kiếm trả mảng có item.show.
+Chi tiết nhận một object. Danh sách tập lại nhận một mảng khác.
+Em chỉ ra từng kiểu response trước khi giải thích cách render.
 
-- API thật danh sách và chi tiết trả HTTP 200.
-- Cú pháp JS và link file cục bộ.
-- Mô phỏng DOM: danh sách, tìm kiếm, Xem thêm, chi tiết theo ID, mô tả chữ,
-  lưu/xóa watchlist, lỗi ID/API và validate tài khoản.
+BUỔI TIẾP THEO — TỰ ĐI HẾT LUỒNG
 
+1. Tìm Sherlock hoặc Girls, lọc thể loại, sắp xếp rồi mở đúng phim.
+2. Refresh chi tiết, chỉ ID trên URL và request /shows/ID trong Network.
+3. Mở danh sách tập, thử Xem thêm và giải thích dữ liệu nào đã tải sẵn.
+4. Bấm phim cùng thể loại, kiểm tra không lặp ID đang xem.
+5. Lưu watchlist -> sang danh sách -> refresh -> bỏ phim -> thử trạng thái trống.
+6. Thử đăng ký trùng email, mật khẩu yếu, xác nhận sai và đăng nhập sai mật khẩu.
+7. Góp ý toàn dấu cách hoặc nội dung quá ngắn phải bị chặn, form chưa được xóa.
+8. Thử mất mạng, ID sai/không tồn tại và các nút thử lại.
+
+Output: em trình bày được danh sách -> chi tiết -> tập/liên quan -> watchlist,
+phân biệt dữ liệu API với dữ liệu trên trình duyệt, giải thích được
+async/await, response.ok, URLSearchParams, filter, JSON.parse/JSON.stringify.
+
+LƯU Ý
+
+- TVmaze là dữ liệu phim bộ, không phải phim chiếu rạp và không có video để phát.
+- Danh sách mặc định chỉ tải page=0. Xem thêm đang hiện tiếp kết quả đó,
+  chưa gọi trang tiếp theo của toàn thư viện.
+- Phim cùng thể loại được lọc từ thư viện mẫu, không phải gợi ý cá nhân.
+- Watchlist hiện dùng chung trên trình duyệt, chưa chia theo tài khoản.
+- Tài khoản/lời nhắn là demo localStorage. users vẫn lưu mật khẩu dạng rõ,
+  chỉ dùng mật khẩu giả. Đổi trình duyệt/tên miền sẽ có vùng lưu trữ khác.
+- README đã được bỏ ở thư mục hiện tại, không cần tạo lại.
+- Đã bỏ tám trang phim mẫu viết sẵn, trang checkout đăng nhập trùng và trang
+  about không còn liên kết sử dụng. Chi tiết chỉ dùng product-detail.html theo ID.
+- Các trang còn dùng: index, products, product-detail, cart (watchlist),
+  login, register, contact và faq.

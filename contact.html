@@ -21,10 +21,10 @@
   </div>
 </nav>
   <main>
-    <section class="page-header py-5 text-center"><div class="container"><p class="section-kicker">Tìm kiếm</p><h1 class="fw-bold display-5">Bạn đang tìm phim nào?</h1><p class="text-secondary">Tìm phim theo tên, thể loại hoặc gửi góp ý cho FilmVerse.</p></div></section>
+    <section class="page-header py-5 text-center"><div class="container"><p class="section-kicker">Góp ý</p><h1 class="fw-bold display-5">Chia sẻ ý kiến cùng FilmVerse</h1><p class="text-secondary">Thử gửi một lời nhắn demo về giao diện, nội dung hoặc trải nghiệm tìm phim.</p></div></section>
     <section class="py-5"><div class="container"><div class="row g-5">
-      <div class="col-lg-5"><div class="glass-panel p-4 h-100"><h2 class="h4 fw-bold mb-4">Thông tin FilmVerse</h2><p class="text-secondary">Gửi góp ý về giao diện, danh sách phim hoặc thể loại bạn muốn thêm vào bộ sưu tập.</p><p><i class="fa-solid fa-envelope text-gradient me-2"></i>hello@filmverse.vn</p><p><i class="fa-solid fa-phone text-gradient me-2"></i>0123 456 789</p><p><i class="fa-solid fa-location-dot text-gradient me-2"></i>Quận 1, TP. Hồ Chí Minh</p></div></div>
-      <div class="col-lg-7"><form class="form-card p-4"><h2 class="h4 fw-bold mb-4">Gửi tin nhắn</h2><div class="row g-3"><div class="col-md-6"><label class="form-label" for="name">Họ và tên</label><input class="form-control" id="name" type="text" required maxlength="80" placeholder="Nguyễn An"></div><div class="col-md-6"><label class="form-label" for="email">Email</label><input class="form-control" id="email" type="email" required placeholder="ban@email.com"></div><div class="col-12"><label class="form-label" for="topic">Chủ đề</label><input class="form-control" id="topic" type="text" required maxlength="120" placeholder="Gợi ý thêm phim"></div><div class="col-12"><label class="form-label" for="message">Nội dung</label><textarea class="form-control" id="message" rows="5" required maxlength="1000" placeholder="Viết lời nhắn của bạn..."></textarea></div><div class="col-12"><button class="btn btn-primary" type="submit">Gửi liên hệ</button></div></div></form></div>
+      <div class="col-lg-5"><div class="glass-panel p-4 h-100"><h2 class="h4 fw-bold mb-4">Thông tin FilmVerse</h2><p class="text-secondary">Gửi góp ý về giao diện, danh sách phim hoặc thể loại bạn muốn thêm vào bộ sưu tập.</p><p class="text-secondary">Form lưu lời nhắn trên trình duyệt để thực hành JavaScript. Chưa gửi đến email hoặc đội hỗ trợ.</p><a class="btn btn-outline-light" href="products.html">Khám phá phim bộ</a></div></div>
+      <div class="col-lg-7"><form id="contact-form" class="form-card p-4"><h2 class="h4 fw-bold mb-4">Gửi tin nhắn</h2><div class="row g-3"><div class="col-md-6"><label class="form-label" for="name">Họ và tên</label><input class="form-control" id="name" type="text" required placeholder="Nguyễn An" minlength="2" maxlength="60"></div><div class="col-md-6"><label class="form-label" for="email">Email</label><input class="form-control" id="email" type="email" required placeholder="ban@email.com" maxlength="120"></div><div class="col-12"><label class="form-label" for="topic">Chủ đề</label><input class="form-control" id="topic" type="text" required placeholder="Gợi ý thêm phim" minlength="3" maxlength="120"></div><div class="col-12"><label class="form-label" for="message">Nội dung</label><textarea class="form-control" id="message" rows="5" required placeholder="Viết lời nhắn của bạn..." minlength="10" maxlength="1000"></textarea></div><div class="col-12"><button class="btn btn-primary" type="submit">Lưu lời nhắn demo</button></div></div><p id="contact-feedback" class="mt-3" role="status" aria-live="polite"></p></form></div>
     </div></div></section>
   </main>
   <footer class="site-footer fv-footer">
@@ -64,8 +64,10 @@
     </div>
   </div>
 </footer>
+<script src="assets/js/storage.js"></script>
 <script src="assets/js/config.js"></script>
 <script src="assets/js/main.js"></script>
+<script src="assets/js/contact.js"></script>
 </body>
 </html>
 

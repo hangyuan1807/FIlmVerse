@@ -3,6 +3,7 @@ const filmGrid = document.getElementById("film-grid");
 const filmStatus = document.getElementById("film-status");
 const genreSelect = document.getElementById("genre");
 let films = [], visibleCount = FILM_CONFIG.pageSize, requestNumber = 0;
+let filmsReady = false;
 
 function renderFilms() {
   const genre = genreSelect?.value || "all";
@@ -18,6 +19,10 @@ function renderFilms() {
 }
 async function loadFilms() {
   const current = ++requestNumber;
+  filmsReady = false;
+  if (genreSelect) genreSelect.disabled = true;
+  const sortSelect = document.getElementById("sort");
+  if (sortSelect) sortSelect.disabled = true;
   filmStatus.textContent = "Đang tải phim bộ...";
   filmGrid.replaceChildren();
   filmGrid.setAttribute("aria-busy", "true");
@@ -26,6 +31,7 @@ async function loadFilms() {
     const data = await FilmAPI.list(document.getElementById("search")?.value || "");
     if (current !== requestNumber) return;
     films = data;
+    filmsReady = true;
     visibleCount = FILM_CONFIG.pageSize;
     if (genreSelect) {
       genreSelect.replaceChildren();
@@ -40,10 +46,16 @@ async function loadFilms() {
     if (current !== requestNumber) return;
     filmStatus.textContent = "Chưa tải được phim.";
     showFilmError(filmGrid, error, loadFilms);
-  } finally { if (current === requestNumber) filmGrid.setAttribute("aria-busy", "false"); }
+  } finally {
+    if (current === requestNumber) {
+      filmGrid.setAttribute("aria-busy", "false");
+      if (genreSelect) genreSelect.disabled = !filmsReady;
+      if (sortSelect) sortSelect.disabled = !filmsReady;
+    }
+  }
 }
 document.getElementById("film-search")?.addEventListener("submit", event => { event.preventDefault(); loadFilms(); });
-genreSelect?.addEventListener("change", () => { visibleCount = FILM_CONFIG.pageSize; renderFilms(); });
-document.getElementById("sort")?.addEventListener("change", renderFilms);
+genreSelect?.addEventListener("change", () => { if (filmsReady) { visibleCount = FILM_CONFIG.pageSize; renderFilms(); } });
+document.getElementById("sort")?.addEventListener("change", () => { if (filmsReady) renderFilms(); });
 document.getElementById("load-more")?.addEventListener("click", () => { visibleCount += FILM_CONFIG.pageSize; renderFilms(); });
 loadFilms();

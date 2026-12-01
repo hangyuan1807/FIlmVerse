@@ -38,7 +38,8 @@
       <div class="d-flex flex-wrap gap-3 mt-4"><button id="save-film" class="btn btn-primary" type="button" aria-pressed="false">Lưu watchlist</button><a class="film-source btn btn-outline-light" target="_blank" rel="noopener">Xem tại TVmaze</a></div>
       <p id="save-feedback" class="mt-3" role="status" aria-live="polite"></p></div>
     </article>
-  </template>
+  <section class="film-extra-panel mt-4"><h2 class="h4">Danh sách tập</h2><p class="small text-secondary">Thông tin tập từ TVmaze, không có video để phát.</p><p id="episode-status" role="status" aria-live="polite"></p><div id="episode-list" class="episode-list"></div><button id="more-episodes" class="btn btn-outline-light mt-3" type="button" hidden>Xem thêm tập</button></section>
+<section class="film-extra-panel mt-4"><h2 class="h4">Gợi ý cùng thể loại</h2><p class="small text-secondary">Lọc trong trang thư viện mẫu của TVmaze, không phải bảng xếp hạng hoặc hệ thống đề xuất cá nhân.</p><div id="related-films" class="row g-4"></div></section></template>
 </main>
 <footer class="site-footer fv-footer">
   <div class="container">
@@ -77,6 +78,7 @@
     </div>
   </div>
 </footer>
+<script src="assets/js/storage.js"></script>
 <script src="assets/js/config.js"></script>
 <script src="assets/js/ui.js"></script>
 <script src="assets/js/watchlist-store.js"></script>
