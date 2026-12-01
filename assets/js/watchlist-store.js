@@ -9,11 +9,12 @@ const Watchlist = {
     } catch { return []; }
   },
   toggle(id) {
+    if (!Number.isInteger(id) || id < 1 || id > 99999999) throw new Error("ID phim không hợp lệ.");
     const ids = this.read();
     const next = ids.includes(id) ? ids.filter(item => item !== id) : [...ids, id];
     if (next.length > 30) throw new Error("Bài demo lưu tối đa 30 phim. Hãy bỏ bớt trước khi thêm.");
-    localStorage.setItem(FILM_CONFIG.watchlistKey, JSON.stringify(next));
+    writeFilmStorage(FILM_CONFIG.watchlistKey, next);
     return next.includes(id);
   },
-  remove(id) { localStorage.setItem(FILM_CONFIG.watchlistKey, JSON.stringify(this.read().filter(item => item !== id))); }
+  remove(id) { writeFilmStorage(FILM_CONFIG.watchlistKey, this.read().filter(item => item !== id)); }
 };
