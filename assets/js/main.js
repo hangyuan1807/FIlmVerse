@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (active) link.setAttribute('aria-current', 'page');
   });
   try {
-    const user = JSON.parse(localStorage.getItem('currentUser') || 'null');
+    const user = currentFilmUser();
     const nav = document.getElementById('account-nav');
     if (user && typeof user.username === 'string' && nav) {
       const name = document.createElement('span');
@@ -22,14 +22,5 @@ document.addEventListener('DOMContentLoaded', () => {
       nav.replaceChildren(name, logout);
     }
   } catch { /* JSON hỏng không làm vỡ trang phim. */ }
-  document.querySelectorAll('form:not(#film-search):not(#auth-form)').forEach(form => {
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      if (!form.reportValidity()) return;
-      let message = form.querySelector('[aria-live]');
-      if (!message) { message = document.createElement('p'); message.setAttribute('aria-live', 'polite'); form.append(message); }
-      message.textContent = [...form.querySelectorAll('input[required],textarea[required]')].some(input => !input.value.trim())
-        ? 'Hãy nhập đủ nội dung, không chỉ khoảng trắng.' : 'Form hợp lệ. Bài demo chưa gửi thông tin đến máy chủ.';
-    });
-  });
+  // Mỗi form được xử lý ở file riêng để không gắn sự kiện submit trùng nhau.
 });

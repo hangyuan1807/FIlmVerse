@@ -422,3 +422,12 @@ main { flex:1; }
 .fv-footer .fv-back-top { margin-left:10px; color:#e4c4ff; }
 @media(max-width:1199px) { .fv-footer-top { grid-template-columns:1.3fr 1fr 1fr; gap:30px; } .fv-footer-source { grid-column:1/-1; } }
 @media(max-width:767px) { .fv-footer { padding-top:36px; margin-top:30px; } .fv-footer-top { grid-template-columns:1fr 1fr; gap:28px 20px; padding-bottom:30px; } .fv-footer-brand { grid-column:1/-1; } .fv-footer-brand > p { max-width:100%; } .fv-footer-bottom { align-items:flex-start; flex-direction:column; } .fv-footer .fv-back-top { margin-left:0; } }
+
+/* Các phần dữ liệu phụ giữ cùng kiểu khung với chi tiết hiện có. */
+.film-extra-panel { background:var(--fv-panel); border:1px solid var(--fv-line); border-radius:16px; padding:26px; }
+.episode-list { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.episode-item { border:1px solid var(--fv-line); border-radius:10px; padding:16px; }
+.episode-item h3 { line-height:1.6; overflow-wrap:anywhere; }
+.notice-error,#auth-feedback { color:#ffbcbc; line-height:1.8; }
+.notice-success { color:#a9e8ba; line-height:1.8; }
+@media(max-width:767px) { .episode-list { grid-template-columns:1fr; } .film-extra-panel { padding:20px; } }
